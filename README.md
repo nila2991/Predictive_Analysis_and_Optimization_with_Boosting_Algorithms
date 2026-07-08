@@ -1,0 +1,23 @@
+# Predictive Analysis & Optimization with Boosting Algorithms
+
+This repository is dedicated to building a predictive model and optimizing data processes using state-of-the-art Gradient Boosting algorithms. The project covers the entire machine learning pipeline, from initial exploratory data analysis (EDA) to advanced model tuning.
+
+## 🛠️ Tech Stack & Key Concepts
+* Language: Python
+* Data Manipulation: Pandas, NumPy
+* Machine Learning: Gradient Boosting (XGBoost / LightGBM / CatBoost) *[Planned]*
+* Concepts: Exploratory Data Analysis (EDA), Feature Engineering, Predictive Modeling.
+
+---
+
+## 📅 Project Progress
+
+### 📅 Stage 1: Data Ingestion & Initial EDA
+* Goal: Source the dataset, initialize the data structure, and perform basic shape and type exploration.
+* Status: Completed
+* Description: Successfully ingested the dataset using pandas. Performed an initial exploratory analysis by inspecting the table structure and documenting the overall dataset shape. Created a structured mapping/dictionary to systematically separate features into numerical and categorical variables for future preprocessing.
+
+### ⏳ Stage 2: Outlier Detection & Multi-Phase Data Splitting
+* Goal: Clean anomalous data and establish a robust Train/Validation/Test splitting strategy.
+* Status: In Progress...
+* Description: Focusing on data integrity by identifying and removing outliers. Implementing a rigorous validation strategy by splitting the dataset into training, validation, and testing sets. Creating a comprehensive dimensions dictionary to track and verify the exact shape and size of each resulting subset.
