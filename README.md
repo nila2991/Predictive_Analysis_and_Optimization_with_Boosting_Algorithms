@@ -22,7 +22,12 @@ This repository is dedicated to building a predictive model and optimizing data 
 * Status: Completed
 * Description: Focusing on data integrity by identifying and removing outliers. Implementing a rigorous validation strategy by splitting the dataset into training, validation, and testing sets. Creating a comprehensive dimensions dictionary to track and verify the exact shape and size of each resulting subset.
 
-### ⏳ Stage 3: Feature Engineering & Column Transformation
+### 📅 Stage 3: Feature Engineering & Column Transformation
 * Goal: Build and apply an automated preprocessing pipeline for numerical and categorical features.
-* Status: In Progress...
+* Status: Completed
 * Description: Constructed a scikit-learn ColumnTransformer to handle feature transformations in an isolated pipeline. Scaled numerical features using StandardScaler and encoded categorical variables with OneHotEncoder. Fitted the transformer strictly on the training set to prevent data leakage, transformed the train, validation, and test sets, and documented their final transformed dimensions in a structured dictionary.
+
+### ⏳ Stage 4: Multi-Model Boosting Baselines & Evaluation
+* Goal: Train base gradient boosting models (XGBoost, CatBoost, LightGBM) and evaluate their initial performance using MAE.
+* Status: In Progress...
+* Description: Fitting baseline models for three major gradient boosting libraries: XGBoost, CatBoost, and LightGBM on the training set. Generating predictions across training, validation, and testing sets, evaluating them using Mean Absolute Error (MAE), and compiling the benchmark results into a structured DataFrame to be exported as a CSV file.
