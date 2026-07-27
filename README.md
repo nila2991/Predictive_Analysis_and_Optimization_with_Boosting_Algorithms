@@ -17,7 +17,12 @@ This repository is dedicated to building a predictive model and optimizing data 
 * Status: Completed
 * Description: Successfully ingested the dataset using pandas. Performed an initial exploratory analysis by inspecting the table structure and documenting the overall dataset shape. Created a structured mapping/dictionary to systematically separate features into numerical and categorical variables for future preprocessing.
 
-### ⏳ Stage 2: Outlier Detection & Multi-Phase Data Splitting
+### 📅 Stage 2: Outlier Detection & Multi-Phase Data Splitting
 * Goal: Clean anomalous data and establish a robust Train/Validation/Test splitting strategy.
-* Status: In Progress...
+* Status: Completed
 * Description: Focusing on data integrity by identifying and removing outliers. Implementing a rigorous validation strategy by splitting the dataset into training, validation, and testing sets. Creating a comprehensive dimensions dictionary to track and verify the exact shape and size of each resulting subset.
+
+### ⏳ Stage 3: Feature Engineering & Column Transformation
+* Goal: Build and apply an automated preprocessing pipeline for numerical and categorical features.
+* Status: In Progress...
+* Description: Constructed a scikit-learn ColumnTransformer to handle feature transformations in an isolated pipeline. Scaled numerical features using StandardScaler and encoded categorical variables with OneHotEncoder. Fitted the transformer strictly on the training set to prevent data leakage, transformed the train, validation, and test sets, and documented their final transformed dimensions in a structured dictionary.
