@@ -4,7 +4,9 @@ import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 
-# Stage 1:
+# =====================================
+# STAGE 1: Data Ingestion & Initial EDA
+# =====================================
 
 def download_data():
     # Create data directory
@@ -39,7 +41,9 @@ for i in range(new_insurance.shape[1]):
 new_insurance_info['shape'] = [new_insurance_shape[0], new_insurance_shape[1]]
 print(new_insurance_info)
 
-# Stage 2:
+# =======================================================
+# STAGE 2: Outlier Detection & Multi-Phase Data Splitting
+# =======================================================
 
 mu = new_insurance.loc[:, 'charges'].mean()
 sigma = new_insurance.loc[:, 'charges'].std()
