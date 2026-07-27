@@ -1,7 +1,10 @@
 import os
 import requests
 import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
 
+# Stage 1:
 
 def download_data():
     # Create data directory
@@ -15,7 +18,6 @@ def download_data():
         open('../data/insurance.csv', 'wb').write(r.content)
 
 
-# Your solution starts here
 download_data()
 insurance = pd.read_csv('../data/insurance.csv')
 #print(insurance.tail(n=3))
@@ -36,3 +38,31 @@ for i in range(new_insurance.shape[1]):
         new_insurance_info['categorical'] += [data_columns[i]]
 new_insurance_info['shape'] = [new_insurance_shape[0], new_insurance_shape[1]]
 print(new_insurance_info)
+
+# Stage 2:
+
+mu = new_insurance.loc[:, 'charges'].mean()
+sigma = new_insurance.loc[:, 'charges'].std()
+new_insurance.loc[:, 'new_charges'] = np.abs((new_insurance.loc[:, 'charges'] - mu) / sigma)
+
+threshold = 3
+data_without_outliers = new_insurance[new_insurance.loc[:, 'new_charges'] < threshold]
+data_without_outliers = data_without_outliers.drop(columns = ['new_charges'])
+data_without_outliers_shape = data_without_outliers.shape
+
+Y = data_without_outliers['charges']
+X = data_without_outliers.drop(columns = ['charges'])
+X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=.2, shuffle=True, random_state=10)
+X_train_train, X_train_val, Y_train_train, Y_train_val = train_test_split(X_train, Y_train, test_size=.2, shuffle=True, random_state=10)
+
+data_shape = {
+    'all': [],
+    'train': [],
+    'validation': [],
+    'test': []
+}
+data_shape['all'] = [data_without_outliers_shape[0], data_without_outliers_shape[1]]
+data_shape['train'] = [X_train_train.shape, Y_train_train.shape]
+data_shape['validation'] = [X_train_val.shape, Y_train_val.shape]
+data_shape['test'] = [X_test.shape, Y_test.shape]
+print(data_shape)
