@@ -3,6 +3,8 @@ import requests
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 # =====================================
 # STAGE 1: Data Ingestion & Initial EDA
@@ -70,3 +72,27 @@ data_shape['train'] = [X_train_train.shape, Y_train_train.shape]
 data_shape['validation'] = [X_train_val.shape, Y_train_val.shape]
 data_shape['test'] = [X_test.shape, Y_test.shape]
 print(data_shape)
+
+#=====================================================
+# STAGE 3: Feature Engineering & Column Transformation
+#=====================================================
+
+ct = ColumnTransformer(
+    transformers = [
+        ('num', StandardScaler(), new_insurance_info['numerical'][:-1]),
+        ('cat', OneHotEncoder(), new_insurance_info['categorical'])
+    ]
+)
+X_train_fit = ct.fit_transform(X_train_train)
+X_val_transform = ct.transform(X_train_val)
+X_test_transform = ct.transform(X_test)
+
+data_transform_shape = {
+    'train': [],
+    'validation': [],
+    'test': []
+}
+data_transform_shape['train'] = [X_train_fit.shape[0], X_train_fit.shape[1]]
+data_transform_shape['validation'] = [X_val_transform.shape[0], X_val_transform.shape[1]]
+data_transform_shape['test'] = [X_test_transform.shape[0], X_test_transform.shape[1]]
+print(data_transform_shape)
